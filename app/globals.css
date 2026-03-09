@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  min-height: 100%;
+  background: #f2f2f2;
+}
+
+body {
+  min-height: 100vh;
+  color: #171717;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  background: linear-gradient(180deg, #ececec 0%, #f5f5f5 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.ProseMirror {
+  min-height: 40rem;
+  outline: none;
+  white-space: pre-wrap;
+  counter-reset: visual-line;
+}
+
+.ProseMirror > * {
+  position: relative;
+}
+
+.ProseMirror > *::before {
+  position: absolute;
+  top: 0.08rem;
+  left: -4.75rem;
+  width: 2.6rem;
+  color: #999999;
+  content: counter(visual-line);
+  counter-increment: visual-line;
+  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.92rem;
+  text-align: right;
+}
+
+.ProseMirror p {
+  margin: 0 0 0.95rem;
+  line-height: 1.7;
+  min-height: 2rem;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: rgba(23, 23, 23, 0.4);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.math-node-inline {
+  display: inline-block;
+  margin: 0 0.03rem;
+  padding: 0 0.08rem;
+  vertical-align: baseline;
+  cursor: text;
+}
+
+.math-node-display {
+  margin: 1.25rem 0;
+  padding: 0.2rem 0;
+  cursor: text;
+}
+
+.math-node-inline:hover,
+.math-node-display:hover,
+.math-node-selected {
+  background: rgba(0, 0, 0, 0.045);
+  border-radius: 0.4rem;
+}
+
+.math-node-inferred {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(37, 99, 235, 0.34);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18rem;
+}
+
+.math-node-uncertain {
+  text-decoration-color: rgba(217, 119, 6, 0.62);
+}
+
+.math-node-editor {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #111827;
+  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.math-node-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  border-radius: 0.5rem;
+  background: rgba(16, 185, 129, 0.08);
+  padding: 0.02rem 0.2rem;
+}
+
+.math-node-source-display {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.4rem 0.55rem;
+}
+
+.math-node-delimiter {
+  color: #2f9e44;
+  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.92rem;
+}
+
+.math-node-display .math-node-editor {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.no-infer {
+  text-decoration: none;
+}
+
+.editor-surface {
+  background: #ffffff;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.05),
+    0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.debug-pre {
+  max-height: 18rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.overleaf-shell {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.8));
+}
+
+.overleaf-workbench {
+  background:
+    linear-gradient(90deg, #e7e7e7 0, #e7e7e7 72px, #f5f5f5 72px, #f5f5f5 100%);
+}
+
+.overleaf-toolbar {
+  border-bottom: 1px solid #dedede;
+  background: linear-gradient(180deg, #fbfbfb 0%, #f3f3f3 100%);
+}
+
+.overleaf-page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.75rem 4rem 4rem 6.25rem;
+}
